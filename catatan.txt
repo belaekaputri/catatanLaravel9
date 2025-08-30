@@ -1,0 +1,51 @@
+CARA MEMBUAT PROJEK LARAVEL
+
+
+COMPOSER CREATE-PROJECT LARAVEL/LARAVEL:^9.0 NAMA_PROJEK
+
+UNTUK MENJALANKAN VERSI LARAVEL TERKINI
+COMPOSER CREATE-PROJECT LARAVEL/LARAVEL NAMA_PROJECK
+
+
+CARA MENJALANKAN PHP: PHP ARTISAN SERVE
+
+
+Routes akses menuju ke halaman apa
+Route::get('/about', function () {
+    return 'semangka';
+}); // ini mengakses halaman about dan ada tampilan semangat
+
+
+letak folder view di Resources> views
+tamolilan harus ada blade.php ex contact.blade.php untuk menjalakan php tidak perlu sintaks php
+
+file routes berada didalam routes>web.php
+
+router methods
+Route::get($uri, $callback);
+Route::post($uri, $callback);
+Route::put($uri, $callback);
+Route::patch($uri, $callback);
+Route::delete($uri, $callback);
+Route::options($uri, $callback);
+
+Redirect  mengakses ke halaman lain apabila ada kendala
+Route::redirect('/here', '/there');
+
+
+//route prefix
+Route::prefix('admin')->group(function () { //admin itu nama awal ini sama dengan /admin/about-admin
+    Route::get('/about-admin', function () {
+        return 'about admin';
+    });
+    Route::get('/contact-admin', function () {
+        return 'contact admin';
+    });
+    Route::get('/profile-admin', function () {
+        return 'profile admin';
+    });
+});
+
+
+cara cek banyak route yang ada (list routes)
+php artisan route:list
