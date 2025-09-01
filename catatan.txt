@@ -49,3 +49,123 @@ Route::prefix('admin')->group(function () { //admin itu nama awal ini sama denga
 
 cara cek banyak route yang ada (list routes)
 php artisan route:list
+
+aturan blade
+menggunakan if
+@if (count($records) === 1)
+    I have one record!
+@elseif (count($records) > 1)
+    I have multiple records!
+@else
+    I don't have any records!
+@endif
+
+menggunakan isset
+@isset($records)
+    // $records is defined and is not null...
+@endisset
+
+@empty($records)
+    // $records is "empty"...
+@endempty
+
+cara  menggunakan switch
+@switch($i)
+    @case(1)
+        First case...
+        @break
+
+    @case(2)
+        Second case...
+        @break
+
+    @default
+        Default case...
+@endswitch
+
+
+cara menggunakan loop
+@for ($i = 0; $i < 10; $i++)
+    The current value is {{ $i }}
+@endfor
+
+@foreach ($users as $user)
+    <p>This is user {{ $user->id }}</p>
+@endforeach
+
+@forelse ($users as $user)
+    <li>{{ $user->name }}</li>
+@empty
+    <p>No users</p>
+@endforelse
+
+@while (true)
+    <p>I'm looping forever.</p>
+@endwhile
+
+
+break dan continue
+@foreach ($users as $user)
+    @if ($user->type == 1)
+        @continue
+    @endif
+
+    <li>{{ $user->name }}</li>
+
+    @if ($user->number == 5)
+        @break
+    @endif
+@endforeach
+
+
+@foreach ($users as $user)
+    @continue($user->type == 1)
+
+    <li>{{ $user->name }}</li>
+
+    @break($user->number == 5)
+@endforeach
+
+
+The $loop variable also contains a variety of other useful properties:
+
+Property	Description
+$loop->index	The index of the current loop iteration (starts at 0).
+$loop->iteration	The current loop iteration (starts at 1).
+$loop->remaining	The iterations remaining in the loop.
+$loop->count	The total number of items in the array being iterated.
+$loop->first	Whether this is the first iteration through the loop.
+$loop->last	Whether this is the last iteration through the loop.
+$loop->even	Whether this is an even iteration through the loop.
+$loop->odd	Whether this is an odd iteration through the loop.
+$loop->depth	The nesting level of the current loop.
+$loop->parent	When in a nested loop, the parent's loop variable.
+
+
+
+styling
+@php
+    $isActive = false;
+    $hasError = true;
+@endphp
+
+<span @class([
+    'p-4',
+    'font-bold' => $isActive,
+    'text-gray-500' => ! $isActive,
+    'bg-red' => $hasError,
+])></span>
+
+<span class="p-4 text-gray-500 bg-red"></span>
+
+styling inline class
+@php
+    $isActive = true;
+@endphp
+
+<span @style([
+    'background-color: red',
+    'font-weight: bold' => $isActive,
+])></span>
+
+<span style="background-color: red; font-weight: bold;"></span>s
