@@ -49,3 +49,91 @@ Route::prefix('admin')->group(function () { //admin itu nama awal ini sama denga
 
 cara cek banyak route yang ada (list routes)
 php artisan route:list
+
+
+cara mengatur konfigurasi dan kofigurasi database di file .env
+
+
+cara membuat Migrationn di laravel 9
+Ubah nama database di .env
+Membuat file migration yang terhubung ke database sudah ada file migration di folder otomatis
+cara menjalankannya
+php artisan migrate maka database akan muncul di database MySQL(migrate tabel yang sudah ada)
+
+membuat file baru dari migration
+php artisan make:migration create_students_table  (migration tabel baru akan muncul di migration)
+  $table->string('name', 100)->required(); //ini buat sendiri
+            $table->string('nis', 10)->required(); //ini buat sendiri buat di file migration
+lalu php artisan migrate  
+
+
+cara penambahan kolumn di tabel terhubung ke migration dan database
+php artisan make:migration add_gender_column_to_students_table   enter
+lalu ada file baru
+2025_09_02_023034_add_gender_column_to_students_table
+ public function up()
+    {
+        Schema::table('students', function (Blueprint $table) {
+           $table->strin('gender',10)->required()->after('name');                      //buat disini
+        });
+    }
+
+     public function down()
+    {
+        Schema::table('students', function (Blueprint $table) {
+         $table->dropColumn('gender');   //buat ini
+        });
+    }
+// jalankan php artisan migrate
+    up dan down harus seimbang kalau menambah up maka down harus ada juga ditambah
+
+UNTUK MENGHAPUS PERUBAHAN TERAKHIR jalankan
+PHP ARTISAN MIGRATE:ROLLBACK maka perubahan data terakir akn dihapus
+untuk mengembalikannya
+php artisan migrate
+
+rollback berdasarkan batch (hapus berdasarkan batch) dan hapus tabel
+php artisan migrate:rollback --step=2 (menghapus tabel)
+untuk mengembalikannya
+php artisan migrate
+
+
+
+update column yang telah dibuat dengan migratiion
+php artisan make:migration chage_gender_attributes_in_students_table lalu enter
+migration otomatis dibuat lalu column yang ingin diubah up dan down
+public function up()
+    {
+        Schema::table('students', function (Blueprint $table) {
+            $table->string('gender', 1)->nullable()->after('name')->change();  //yang baru ubah ini
+        });
+    }
+
+
+     public function down()
+    {
+        Schema::table('students', function (Blueprint $table) {
+            $table->string('gender', 10)->nullable(false)->after('name')->change();  //yang baru kenapa false karna yang di up sudah true dan 10 adalah nilai
+        });
+    }
+    mengembalikan kembali seperti awal atau membatalkan
+    php artisan migrate:rollback
+
+
+
+
+
+
+
+
+membuat tabel baru di migration
+
+php artisan make:migration create_class_table
+
+
+
+
+
+
+
+ php artisan make:migration add_class_id_column_to_students_table
