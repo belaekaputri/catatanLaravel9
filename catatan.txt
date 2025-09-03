@@ -137,3 +137,10 @@ php artisan make:migration create_class_table
 
 
  php artisan make:migration add_class_id_column_to_students_table
+
+
+ Cara membuat Model
+ php artisan make:model nama_model
+ pergi ke app > models > students
+
+ php artisan make:controller StudentController
